@@ -2,14 +2,29 @@
 """HL7 v2 MLLP test server. Acknowledges every message; for tests with synthetic data only.
 
 Usage: mllp_test_server.py [--port 2575] [--bind 127.0.0.1] [--code AA|AE|AR]
+                           [--tls-cert FILE --tls-key FILE]
 """
 import argparse
 import socketserver
+import ssl
 from datetime import datetime
 
 
-class Handler(socketserver.StreamRequestHandler):
+class Handler(socketserver.BaseRequestHandler):
     def handle(self):
+        if self.server.tls is None:
+            self.serve()
+            return
+        # Handshake in the handler thread, so that a silent client does not block the others.
+        self.request.settimeout(30)
+        try:
+            with self.server.tls.wrap_socket(self.request, server_side=True) as self.request:
+                print(f"--- {datetime.now():%H:%M:%S} {self.request.version()} connection", flush=True)
+                self.serve()
+        except OSError as error:
+            print(f"--- {datetime.now():%H:%M:%S} TLS connection failed: {error}", flush=True)
+
+    def serve(self):
         buffer = b""
         while chunk := self.request.recv(4096):
             buffer += chunk
@@ -38,10 +53,20 @@ if __name__ == "__main__":
     parser.add_argument("--port", type=int, default=2575)
     parser.add_argument("--bind", default="127.0.0.1")
     parser.add_argument("--code", default="AA", choices=["AA", "AE", "AR"])
+    parser.add_argument("--tls-cert", help="certificate (PEM); switches TLS on")
+    parser.add_argument("--tls-key", help="private key (PEM) of the certificate")
     args = parser.parse_args()
+    if bool(args.tls_cert) != bool(args.tls_key):
+        parser.error("--tls-cert and --tls-key must be used together")
+    tls = None
+    if args.tls_cert:
+        tls = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+        tls.minimum_version = ssl.TLSVersion.TLSv1_2
+        tls.load_cert_chain(args.tls_cert, args.tls_key)
     with Server((args.bind, args.port), Handler) as server:
         server.code = args.code
-        print(f"Listening on {args.bind}:{args.port}", flush=True)
+        server.tls = tls
+        print(f"Listening on {args.bind}:{args.port} ({'TLS' if tls else 'no TLS'})", flush=True)
         try:
             server.serve_forever()
         except KeyboardInterrupt:

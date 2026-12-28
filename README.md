@@ -3,9 +3,9 @@
 Receiver adapter for SAP Cloud Integration. It sends HL7 v2 messages over MLLP to hospital
 and laboratory systems and evaluates the acknowledgment (ACK).
 
-> **Status: proof of concept.** Unit tests pass and the Camel 3.14 variant deploys on a Cloud
-> Integration tenant. Sending messages from a tenant, the Cloud Connector and the tenant keystore
-> have not been verified yet. Do not use it in production.
+> **Status: proof of concept.** Unit tests pass. The Camel 3.14 variant has sent
+> messages from a Cloud Integration tenant through the Cloud Connector, without TLS. TLS with the
+> tenant keystore has not been verified yet. Do not use it in production.
 
 ## Scope
 
@@ -84,7 +84,14 @@ HL7 messages contain patient data. Logging is off by default and controlled per 
 
     python3 tools/mllp_test_server.py --port 2575
 
-The server does not support TLS, so switch off *Use TLS* in the channel.
+Without further options the server does not use TLS, so switch off *Use TLS* in the channel.
+To test with TLS, create a certificate for the host name in *Address* and start the server with it:
+
+    tools/make_test_cert.sh hl7test
+    python3 tools/mllp_test_server.py --tls-cert test-tls/hl7test.cer --tls-key test-tls/hl7test.key
+
+Import only the `.cer` file into the tenant keystore. Never share or commit the `.key` file.
+
 It prints received messages, so use synthetic data only.
 
 ## Support

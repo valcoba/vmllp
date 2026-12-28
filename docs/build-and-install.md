@@ -57,6 +57,14 @@ adapter is not compatible with the selected runtime profile"*, delete the artifa
 4. Open the menu *Actions* of the adapter and choose *Deploy*.
 5. Under *Monitor > Integrations and APIs*, wait until the adapter has the status *Started*.
 
+### Update to a new version
+
+The tenant does not overwrite an adapter (*"Integration adapter with the ID ... already exists"*):
+
+1. Switch the package to *Edit* and delete the adapter *vMLLP*. Integration flows stay in the package.
+2. Add the new file as described above and deploy it.
+3. Open your integration flows, check the vMLLP channel for new settings, and deploy them again.
+
 ## 5. Send a first message
 
 Use synthetic data only.

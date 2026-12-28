@@ -8,7 +8,8 @@ Ideas and priorities are welcome as GitHub issues.
 - [x] Send HL7 v2 over MLLP, check the acknowledgment, TLS, Cloud Connector, masked logging
 - [x] Step-by-step guide and example integration flow
 - [x] Optional XML format for request and acknowledgment
-- [ ] Test the XML format on a Cloud Integration tenant
+- [x] Send a message in the XML format from a Cloud Integration tenant
+- [ ] Check the acknowledgment in the XML format on a tenant
 - [ ] Re-import the example integration flow into a tenant
 - [ ] Have someone new to the project follow the guide, preferably on Windows
 - [ ] Search the complete Git history for credentials and internal details

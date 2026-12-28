@@ -19,7 +19,7 @@ The computer needs internet access to Maven Central for the first build.
 
 ## 2. Get the source code
 
-    git clone <repository URL> vmllp
+    git clone https://github.com/valcoba/vmllp.git vmllp
     cd vmllp
 
 Without Git, download the ZIP file from the GitHub page (*Code > Download ZIP*) and unpack it.

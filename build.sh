@@ -1,6 +1,6 @@
 #!/bin/sh
 # Builds and tests the adapter for both Cloud Integration runtimes in parallel.
-# Results: dist/vMLLP-camel4.jar and dist/vMLLP-camel3.esa. Requires JDK 17 and Maven.
+# Results: dist/vMLLP-camel4.jar and dist/vMLLP-camel3.esa. Requires JDK 17 or later, Maven and Python 3.
 set -u
 cd "$(dirname "$0")" || exit 1
 work=$(mktemp -d) || exit 1

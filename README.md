@@ -108,7 +108,8 @@ Community support through GitHub issues, without guaranteed response times.
 Apache License 2.0, see [LICENSE](LICENSE) and [NOTICE](NOTICE). The SAP libraries needed for the
 build are not part of this project; Maven downloads them under SAP's own license terms.
 
-This is an independent community project. It is not affiliated with, endorsed by, sponsored by or
+This is an independent community project, initiated by Valcoba and open to everyone. Contributors
+keep the copyright to their contributions and provide them under the Apache License 2.0. It is not affiliated with, endorsed by, sponsored by or
 certified by SAP SE or Health Level Seven International, and SAP does not provide support for it.
 
 SAP and SAP Integration Suite are the trademarks or registered trademarks of SAP SE or its

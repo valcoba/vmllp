@@ -28,6 +28,9 @@ files must not be added to this repository, its releases or public CI artifacts.
 Requires JDK 17 or later (any OpenJDK distribution, for example SapMachine, Temurin or Corretto),
 Maven and Python 3.
 
+**New to this? Follow the [step-by-step guide](docs/build-and-install.md)**, from the required tools to
+the first test message. It also covers Windows. In short:
+
     ./build.sh
 
 | Tenant runtime | File |

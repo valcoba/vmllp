@@ -117,6 +117,41 @@ class MllpAdapterTest {
         assertEquals(ADT, new String(received.get(5, TimeUnit.SECONDS), Charset.forName("ISO-8859-1")));
     }
 
+    @Test
+    void convertsXmlRequestAndAck() throws Exception {
+        CompletableFuture<byte[]> received = respond(frame(ack("AA", "MSG0001")));
+        Exchange result = send(Hl7Xml.toXml(ADT), "&messageFormat=XML&payloadLogging=MASKED");
+        assertEquals(ADT, new String(received.get(5, TimeUnit.SECONDS), StandardCharsets.UTF_8));
+        assertEquals(Hl7Xml.toXml(ack("AA", "MSG0001")), result.getMessage().getBody(String.class));
+        assertEquals("AA", result.getMessage().getHeader(MllpProducer.HEADER_ACK_CODE));
+        assertTrue(loggedAttachments.get("HL7 request (masked)").contains("PID|***||"));
+    }
+
+    @Test
+    void readsBinaryXmlInItsOwnEncoding() throws Exception {
+        CompletableFuture<byte[]> received = respond(frame(ack("AA", "MSG0001")));
+        String xml = Hl7Xml.toXml(ADT).replace("UTF-8", "ISO-8859-1");
+        send(xml.getBytes(StandardCharsets.ISO_8859_1), "&messageFormat=XML");
+        assertEquals(ADT, new String(received.get(5, TimeUnit.SECONDS), StandardCharsets.UTF_8));
+    }
+
+    @Test
+    void xmlWithCharactersOutsideTheCharsetIsNotSent() {
+        String xml = Hl7Xml.toXml(ADT.replace("Müster", "Wałęsa"));
+        MllpException e = assertThrows(MllpException.class,
+                () -> send(xml, "&messageFormat=XML&charset=ISO-8859-1"));
+        assertTrue(e.getMessage().contains("ISO-8859-1"));
+        assertFalse(e.getMessage().contains("Wa"));
+    }
+
+    @Test
+    void unreadableAckIsReturnedAsXmlWhenValidationIsOff() throws Exception {
+        respond(frame("busy < 5\u0001"));
+        String body = send(Hl7Xml.toXml(ADT), "&messageFormat=XML&validateAck=false").getMessage()
+                .getBody(String.class);
+        assertTrue(body.contains("<UnparsedLine>busy &lt; 5\uFFFD</UnparsedLine>"), body);
+    }
+
     @RepeatedTest(100)
     void closesConnectionCleanly() throws Exception {
         CompletableFuture<byte[]> received = respond(frame(ack("AA", "MSG0001")));

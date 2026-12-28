@@ -5,18 +5,21 @@ and laboratory systems and evaluates the acknowledgment (ACK).
 
 > **Status: proof of concept.** Unit tests pass. The Camel 3.14 variant has sent
 > messages from a Cloud Integration tenant through the Cloud Connector, with and without
-> TLS 1.2. TLS 1.3, client certificates and direct internet connections have not been verified on a
-> tenant yet. Do not use it in production.
+> TLS 1.2. The XML format, TLS 1.3, client certificates and direct internet connections have not been
+> verified on a tenant yet. Do not use it in production.
 
 ## Scope
 
 | Supported | Not supported yet |
 |---|---|
 | Sending HL7 v2 (pipe format, ER7) over MLLP | Receiving messages (sender channel) |
-| ACK check: code and message control ID | HL7 v2 to XML conversion |
+| ACK check: code and message control ID | Validation by message type |
+| Optional XML format for request and ACK ([description](docs/xml-format.md)) | |
 | Internet and SAP Cloud Connector (TCP, Cloud Foundry) | |
 | TLS 1.2/1.3 (MLLPS), optional client certificate | Connection reuse |
 | Logging levels with masking | |
+
+See the [roadmap](ROADMAP.md) for the next steps.
 
 TLS is on by default. **Never switch it off for real data sent over the internet.**
 
@@ -57,7 +60,8 @@ runtime profile"*, delete the artifact and import the `.esa` instead.
 | Use TLS | on | See below |
 | Private Key Alias | – | Key pair in the tenant keystore, if the receiver demands a client certificate |
 | Connect / Response Timeout | 10000 / 30000 ms | The response timeout covers the complete ACK |
-| Character Set | UTF-8 | Encodes text bodies and decodes the ACK; binary bodies are sent as they are |
+| Message Format | HL7 | HL7 passes the pipe format through; XML converts the request and the ACK, see [XML format](docs/xml-format.md) |
+| Character Set | UTF-8 | Encodes text bodies and decodes the ACK; binary HL7 bodies are sent as they are. With XML, the character set sent to the receiver |
 | Fail on Negative Acknowledgment | on | Fails unless the ACK is AA or CA and matches MSH-10 |
 | Message Logging | Off | See below |
 

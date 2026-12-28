@@ -33,6 +33,8 @@ public class MllpEndpoint extends DefaultEndpoint {
     @UriParam
     private int responseTimeout = 30000;
     @UriParam
+    private MessageFormat messageFormat = MessageFormat.HL7;
+    @UriParam
     private Charset charset = StandardCharsets.UTF_8;
     @UriParam
     private boolean validateAck = true;
@@ -138,6 +140,18 @@ public class MllpEndpoint extends DefaultEndpoint {
             throw new IllegalArgumentException(name + " must be greater than 0");
         }
         return value;
+    }
+
+    public String getMessageFormat() {
+        return messageFormat.name();
+    }
+
+    public void setMessageFormat(String value) {
+        messageFormat = MessageFormat.valueOf(value.trim().toUpperCase(Locale.ROOT));
+    }
+
+    MessageFormat messageFormat() {
+        return messageFormat;
     }
 
     public String getCharset() {

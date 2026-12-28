@@ -9,7 +9,7 @@ mkdir -p dist
 
 build() {
   # Separate copies, because both runtimes would otherwise share target/.
-  mkdir "$work/$1" && cp -R pom.xml config.adk src "$work/$1/" &&
+  mkdir "$work/$1" && cp -R pom.xml config.adk src docs "$work/$1/" &&
     (cd "$work/$1" && mvn -B -ntp clean install -P "$1") > "dist/build-$1.log" 2>&1 &&
     cp "$work/$1"/target/build/*."$2" "dist/vMLLP-$1.$2"
 }

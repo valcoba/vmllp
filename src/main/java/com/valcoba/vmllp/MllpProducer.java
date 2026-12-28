@@ -3,6 +3,9 @@ package com.valcoba.vmllp;
 import java.io.IOException;
 import java.net.InetSocketAddress;
 import java.net.Socket;
+import java.nio.ByteBuffer;
+import java.nio.CharBuffer;
+import java.nio.charset.CharacterCodingException;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
@@ -30,7 +33,9 @@ public class MllpProducer extends DefaultProducer {
 
     @Override
     public void process(Exchange exchange) throws Exception {
-        byte[] request = Hl7Message.normalizeSegments(readBody(exchange.getIn()));
+        boolean xml = endpoint.messageFormat() == MessageFormat.XML;
+        byte[] request = xml ? readXmlBody(exchange.getIn())
+                : Hl7Message.normalizeSegments(readBody(exchange.getIn()));
         String requestText = new String(request, endpoint.charset());
         Hl7Message message = new Hl7Message(requestText);
         if (endpoint.isValidateAck() && message.controlId().isEmpty()) {
@@ -57,7 +62,7 @@ public class MllpProducer extends DefaultProducer {
         }
 
         Message result = exchange.getMessage();
-        result.setBody(responseText);
+        result.setBody(xml ? Hl7Xml.toXml(responseText) : responseText);
         result.setHeader(HEADER_CONTROL_ID, message.controlId());
         result.setHeader(HEADER_ACK_CODE, ack == null ? "" : ack.ackCode());
     }
@@ -73,6 +78,26 @@ public class MllpProducer extends DefaultProducer {
             throw new MllpException("The message body is empty");
         }
         return bytes;
+    }
+
+    private byte[] readXmlBody(Message in) throws MllpException {
+        Object body = in.getBody();
+        String er7;
+        if (body instanceof String) {
+            er7 = Hl7Xml.toEr7((String) body);
+        } else {
+            // The parser detects the encoding of binary XML; the configured charset is that of the receiver.
+            er7 = Hl7Xml.toEr7(readBody(in));
+        }
+        try {
+            ByteBuffer encoded = endpoint.charset().newEncoder().encode(CharBuffer.wrap(er7));
+            byte[] bytes = new byte[encoded.remaining()];
+            encoded.get(bytes);
+            return bytes;
+        } catch (CharacterCodingException e) {
+            throw new MllpException("The message contains characters that do not exist in the character set "
+                    + endpoint.getCharset());
+        }
     }
 
     private Socket connect() throws IOException {

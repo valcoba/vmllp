@@ -21,7 +21,6 @@ Ideas and priorities are welcome as GitHub issues.
 - [ ] Automatic build and tests on GitHub, without publishing adapter files
 - [ ] Example flow with a mapping to XML
 - [ ] Tests with real receiving systems, using synthetic data
-- [ ] Clarify with SAP whether ready-made adapter files may be published
 
 ## 3. Depending on demand
 
@@ -33,5 +32,6 @@ Ideas and priorities are welcome as GitHub issues.
 
 ## Not planned
 
+- Ready-made adapter files or packages; the project stays source only
 - FHIR conversion; this belongs in mappings, not in a transport adapter
 - Automatic resending, because it can create duplicates

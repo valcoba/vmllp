@@ -25,7 +25,7 @@ TLS is on by default. **Never switch it off for real data sent over the internet
 
 ## Build
 
-Only the source code is published for now; build the adapter yourself. Ready-made `.esa` and `.jar`
+This project publishes source code only; you build the adapter yourself, which takes a few minutes. Ready-made `.esa` and `.jar`
 files must not be added to this repository, its releases or public CI artifacts.
 
 Requires JDK 17 or later (any OpenJDK distribution, for example SapMachine, Temurin or Corretto),

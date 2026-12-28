@@ -22,4 +22,7 @@ wait "$pid4" || { echo "camel4 failed, see dist/build-camel4.log" >&2; status=1;
 wait "$pid3" || { echo "camel3 failed, see dist/build-camel3.log" >&2; status=1; }
 grep -H 'Tests run:.*Skipped: [0-9]*$' dist/build-camel*.log
 ls dist/vMLLP-*
+if [ "$status" -eq 0 ]; then
+  python3 tools/check_release.py dist/vMLLP-camel4.jar dist/vMLLP-camel3.esa > dist/contents.txt || status=1
+fi
 exit $status

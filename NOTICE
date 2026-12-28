@@ -1,0 +1,14 @@
+vMLLP
+Copyright 2026 The vMLLP authors
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This project contains no third-party libraries.
+
+It is built against the SAP adapter APIs and the SAP build plugin
+(Maven group com.sap.cloud.adk). They are not part of this project and not
+covered by its license. Maven downloads them under the SAP Developer License
+Agreement named in their Maven metadata.
+
+When the adapter is built, the SAP plugin generates descriptor files
+(manifests and, for Camel 3, a small monitor bundle with a blueprint file).

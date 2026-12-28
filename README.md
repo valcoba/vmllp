@@ -5,7 +5,7 @@ and laboratory systems and evaluates the acknowledgment (ACK).
 
 > **Status: proof of concept.** Unit tests pass. The Camel 3.14 variant has sent
 > messages from a Cloud Integration tenant through the Cloud Connector, with and without
-> TLS 1.2, and with a request in the XML format. TLS 1.3, client certificates and direct internet
+> TLS 1.2, and with request and ACK in the XML format. TLS 1.3, client certificates and direct internet
 > connections have not been verified on a tenant yet. Do not use it in production.
 
 ## Scope

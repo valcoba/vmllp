@@ -4,8 +4,9 @@ Receiver adapter for SAP Cloud Integration. It sends HL7 v2 messages over MLLP t
 and laboratory systems and evaluates the acknowledgment (ACK).
 
 > **Status: proof of concept.** Unit tests pass. The Camel 3.14 variant has sent
-> messages from a Cloud Integration tenant through the Cloud Connector, without TLS. TLS with the
-> tenant keystore has not been verified yet. Do not use it in production.
+> messages from a Cloud Integration tenant through the Cloud Connector, with and without
+> TLS 1.2. TLS 1.3, client certificates and direct internet connections have not been verified on a
+> tenant yet. Do not use it in production.
 
 ## Scope
 

@@ -66,6 +66,10 @@
                     <Label language="DE">HL7-Verarbeitung</Label>
                 </GuiLabels>
                 <AttributeReference>
+                    <ReferenceName>messageFormat</ReferenceName>
+                    <description>Message Format</description>
+                </AttributeReference>
+                <AttributeReference>
                     <ReferenceName>charset</ReferenceName>
                     <description>Character Set</description>
                 </AttributeReference>
@@ -186,6 +190,34 @@
             <Label language="EN">Response Timeout (in ms)</Label>
             <Label language="DE">Antwort-Timeout (in ms)</Label>
         </GuiLabels>
+    </AttributeMetadata>
+    <AttributeMetadata>
+        <Name>messageFormat</Name>
+        <Usage>true</Usage>
+        <DataType>xsd:string</DataType>
+        <Default>HL7</Default>
+        <Length></Length>
+        <isparameterized>true</isparameterized>
+        <GuiLabels guid="709a73ca-da72-5a5e-8be3-dab8a9a7293c">
+            <Label language="EN">Message Format</Label>
+            <Label language="DE">Nachrichtenformat</Label>
+        </GuiLabels>
+        <FixedValues>
+            <FixedValue>
+                <Value>HL7</Value>
+                <GuiLabels guid="b68013da-017b-5497-94ee-481a0ae4e28e">
+                    <Label language="EN">HL7 (pipe format)</Label>
+                    <Label language="DE">HL7 (Pipe-Format)</Label>
+                </GuiLabels>
+            </FixedValue>
+            <FixedValue>
+                <Value>XML</Value>
+                <GuiLabels guid="1d1c90d8-ccbd-58b2-be03-b30935d94533">
+                    <Label language="EN">XML (converted by the adapter)</Label>
+                    <Label language="DE">XML (Umwandlung im Adapter)</Label>
+                </GuiLabels>
+            </FixedValue>
+        </FixedValues>
     </AttributeMetadata>
     <AttributeMetadata>
         <Name>charset</Name>

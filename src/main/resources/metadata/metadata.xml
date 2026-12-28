@@ -1,0 +1,256 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ComponentMetadata ComponentId="ctype::Adapter/cname::vMLLP/vendor::Valcoba/version::1.0.0" ComponentName="vMLLP" UIElementType="Adapter" IsExtension="false" IsFinal="true" IsPreserves="true" IsDefaultGenerator="true" ComponentDisplayName="vMLLP" xmlns:gen="http://www.sap.hci.adk.com/gen" xmlns:bp="http://www.adk.gen/xmlns/blueprint">
+    <Variant VariantName="HL7 v2 MLLP Receiver" VariantId="ctype::AdapterVariant/cname::vMLLP/vendor::Valcoba/tp::vmllp/mp::vmllp/direction::Receiver" IsRequestResponse="true" MetadataVersion="2.0" gen:RuntimeComponentBaseUri="vmllp" AttachmentBehavior="Preserve">
+        <InputContent Cardinality="1" Scope="outsidepool" MessageCardinality="1" isStreaming="false">
+            <Content>
+                <ContentType>Any</ContentType>
+                <Schema xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"></Schema>
+            </Content>
+        </InputContent>
+        <OutputContent Cardinality="1" Scope="outsidepool" MessageCardinality="1" isStreaming="false">
+            <Content>
+                <ContentType>Any</ContentType>
+                <Schema xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"></Schema>
+            </Content>
+        </OutputContent>
+        <Tab id="connection">
+            <GuiLabels guid="3e7559b6-350e-5860-bd09-18747da5f6d2">
+                <Label language="EN">Connection</Label>
+                <Label language="DE">Verbindung</Label>
+            </GuiLabels>
+            <AttributeGroup id="connectionDetails">
+                <Name xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">Connection Details</Name>
+                <GuiLabels guid="7eec9bc8-3625-5490-9e83-b4b254807949">
+                    <Label language="EN">Connection Details</Label>
+                    <Label language="DE">Verbindungsdetails</Label>
+                </GuiLabels>
+                <AttributeReference>
+                    <ReferenceName>firstUriPart</ReferenceName>
+                    <description>Address (host:port)</description>
+                </AttributeReference>
+                <AttributeReference>
+                    <ReferenceName>proxyType</ReferenceName>
+                    <description>Proxy Type</description>
+                </AttributeReference>
+                <AttributeReference>
+                    <ReferenceName>locationId</ReferenceName>
+                    <description>Location ID (On-Premise only)</description>
+                </AttributeReference>
+                <AttributeReference>
+                    <ReferenceName>tls</ReferenceName>
+                    <description>Use TLS</description>
+                </AttributeReference>
+                <AttributeReference>
+                    <ReferenceName>clientKeyAlias</ReferenceName>
+                    <description>Private Key Alias (client certificate)</description>
+                </AttributeReference>
+                <AttributeReference>
+                    <ReferenceName>connectTimeout</ReferenceName>
+                    <description>Connect Timeout (in ms)</description>
+                </AttributeReference>
+                <AttributeReference>
+                    <ReferenceName>responseTimeout</ReferenceName>
+                    <description>Response Timeout (in ms)</description>
+                </AttributeReference>
+            </AttributeGroup>
+        </Tab>
+        <Tab id="processing">
+            <GuiLabels guid="33eb23b6-a170-5a13-b5a0-fc4e1ca51a37">
+                <Label language="EN">Processing</Label>
+                <Label language="DE">Verarbeitung</Label>
+            </GuiLabels>
+            <AttributeGroup id="hl7">
+                <Name xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">HL7 Processing</Name>
+                <GuiLabels guid="13e069dc-eda4-52fa-96ae-1089735e3428">
+                    <Label language="EN">HL7 Processing</Label>
+                    <Label language="DE">HL7-Verarbeitung</Label>
+                </GuiLabels>
+                <AttributeReference>
+                    <ReferenceName>charset</ReferenceName>
+                    <description>Character Set</description>
+                </AttributeReference>
+                <AttributeReference>
+                    <ReferenceName>validateAck</ReferenceName>
+                    <description>Fail on Negative Acknowledgment</description>
+                </AttributeReference>
+            </AttributeGroup>
+            <AttributeGroup id="logging">
+                <Name xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">Logging</Name>
+                <GuiLabels guid="5c2b378b-5829-548f-ae6e-d206e98a3565">
+                    <Label language="EN">Logging</Label>
+                    <Label language="DE">Protokollierung</Label>
+                </GuiLabels>
+                <AttributeReference>
+                    <ReferenceName>payloadLogging</ReferenceName>
+                    <description>Message Logging</description>
+                </AttributeReference>
+            </AttributeGroup>
+        </Tab>
+    </Variant>
+    <AttributeMetadata>
+        <Name>firstUriPart</Name>
+        <Usage>true</Usage>
+        <DataType>xsd:string</DataType>
+        <Default></Default>
+        <Length></Length>
+        <isparameterized>true</isparameterized>
+        <GuiLabels guid="abea6214-f080-5035-877e-277e5683cb01">
+            <Label language="EN">Address (host:port)</Label>
+            <Label language="DE">Adresse (Host:Port)</Label>
+        </GuiLabels>
+    </AttributeMetadata>
+    <AttributeMetadata>
+        <Name>proxyType</Name>
+        <Usage>true</Usage>
+        <DataType>xsd:string</DataType>
+        <Default>INTERNET</Default>
+        <Length></Length>
+        <isparameterized>true</isparameterized>
+        <GuiLabels guid="0784123c-965f-58d0-8a57-41d3d3e2f520">
+            <Label language="EN">Proxy Type</Label>
+            <Label language="DE">Proxy-Typ</Label>
+        </GuiLabels>
+        <FixedValues>
+            <FixedValue>
+                <Value>INTERNET</Value>
+                <GuiLabels guid="4e26dcff-bea1-5fb3-ad97-6c3e048ed5ae">
+                    <Label language="EN">Internet</Label>
+                    <Label language="DE">Internet</Label>
+                </GuiLabels>
+            </FixedValue>
+            <FixedValue>
+                <Value>ON_PREMISE</Value>
+                <GuiLabels guid="dd411527-bbdb-5687-aa74-1b6527f2b311">
+                    <Label language="EN">On-Premise</Label>
+                    <Label language="DE">On-Premise</Label>
+                </GuiLabels>
+            </FixedValue>
+        </FixedValues>
+    </AttributeMetadata>
+    <AttributeMetadata>
+        <Name>locationId</Name>
+        <Usage>false</Usage>
+        <DataType>xsd:string</DataType>
+        <Default></Default>
+        <Length></Length>
+        <isparameterized>true</isparameterized>
+        <GuiLabels guid="d9b9c4c5-2050-51a5-9049-61c0a327b828">
+            <Label language="EN">Location ID (On-Premise only)</Label>
+            <Label language="DE">Location-ID (nur On-Premise)</Label>
+        </GuiLabels>
+    </AttributeMetadata>
+    <AttributeMetadata>
+        <Name>tls</Name>
+        <Usage>false</Usage>
+        <DataType>xsd:boolean</DataType>
+        <Default>true</Default>
+        <Length></Length>
+        <isparameterized>true</isparameterized>
+        <GuiLabels guid="aba3e710-c082-59ca-aaf6-154d8bea1137">
+            <Label language="EN">Use TLS</Label>
+            <Label language="DE">TLS verwenden</Label>
+        </GuiLabels>
+    </AttributeMetadata>
+    <AttributeMetadata>
+        <Name>clientKeyAlias</Name>
+        <Usage>false</Usage>
+        <DataType>xsd:string</DataType>
+        <Default></Default>
+        <Length></Length>
+        <isparameterized>true</isparameterized>
+        <GuiLabels guid="99a34484-f6a3-5643-b894-66695e2c2661">
+            <Label language="EN">Private Key Alias (client certificate, optional)</Label>
+            <Label language="DE">Private-Key-Alias (Client-Zertifikat, optional)</Label>
+        </GuiLabels>
+    </AttributeMetadata>
+    <AttributeMetadata>
+        <Name>connectTimeout</Name>
+        <Usage>true</Usage>
+        <DataType>xsd:integer</DataType>
+        <Default>10000</Default>
+        <Length></Length>
+        <isparameterized>true</isparameterized>
+        <GuiLabels guid="70b8f6b0-bcfe-5b96-99d0-b99a00a1de71">
+            <Label language="EN">Connect Timeout (in ms)</Label>
+            <Label language="DE">Verbindungs-Timeout (in ms)</Label>
+        </GuiLabels>
+    </AttributeMetadata>
+    <AttributeMetadata>
+        <Name>responseTimeout</Name>
+        <Usage>true</Usage>
+        <DataType>xsd:integer</DataType>
+        <Default>30000</Default>
+        <Length></Length>
+        <isparameterized>true</isparameterized>
+        <GuiLabels guid="13471a78-e7f4-5c7a-aa8a-8ee50cb05061">
+            <Label language="EN">Response Timeout (in ms)</Label>
+            <Label language="DE">Antwort-Timeout (in ms)</Label>
+        </GuiLabels>
+    </AttributeMetadata>
+    <AttributeMetadata>
+        <Name>charset</Name>
+        <Usage>true</Usage>
+        <DataType>xsd:string</DataType>
+        <Default>UTF-8</Default>
+        <Length></Length>
+        <isparameterized>true</isparameterized>
+        <GuiLabels guid="0c369bc7-c26e-54a8-9d1a-6473b6ade5bb">
+            <Label language="EN">Character Set</Label>
+            <Label language="DE">Zeichensatz</Label>
+        </GuiLabels>
+    </AttributeMetadata>
+    <AttributeMetadata>
+        <Name>validateAck</Name>
+        <Usage>false</Usage>
+        <DataType>xsd:boolean</DataType>
+        <Default>true</Default>
+        <Length></Length>
+        <isparameterized>true</isparameterized>
+        <GuiLabels guid="135c2b34-8865-591f-8282-68cd19f37f05">
+            <Label language="EN">Fail on Negative Acknowledgment</Label>
+            <Label language="DE">Fehler bei negativer Quittung</Label>
+        </GuiLabels>
+    </AttributeMetadata>
+    <AttributeMetadata>
+        <Name>payloadLogging</Name>
+        <Usage>true</Usage>
+        <DataType>xsd:string</DataType>
+        <Default>OFF</Default>
+        <Length></Length>
+        <isparameterized>true</isparameterized>
+        <GuiLabels guid="fad84975-4795-5fdd-bc65-0b19e2ab1d48">
+            <Label language="EN">Message Logging</Label>
+            <Label language="DE">Nachrichtenprotokoll</Label>
+        </GuiLabels>
+        <FixedValues>
+            <FixedValue>
+                <Value>OFF</Value>
+                <GuiLabels guid="82871002-4702-5cbc-871e-7f451d0d98b4">
+                    <Label language="EN">Off</Label>
+                    <Label language="DE">Aus</Label>
+                </GuiLabels>
+            </FixedValue>
+            <FixedValue>
+                <Value>METADATA</Value>
+                <GuiLabels guid="e10bc6b2-30de-5d2d-948a-50b4c14d7d75">
+                    <Label language="EN">Metadata only</Label>
+                    <Label language="DE">Nur Metadaten</Label>
+                </GuiLabels>
+            </FixedValue>
+            <FixedValue>
+                <Value>MASKED</Value>
+                <GuiLabels guid="f4a76efc-e7de-50b3-b6b5-aa432b42a62c">
+                    <Label language="EN">Structure with masked values</Label>
+                    <Label language="DE">Struktur mit maskierten Werten</Label>
+                </GuiLabels>
+            </FixedValue>
+            <FixedValue>
+                <Value>FULL</Value>
+                <GuiLabels guid="a8bea6e1-53d9-5caa-b768-e35acd8fa34f">
+                    <Label language="EN">Full content (contains patient data)</Label>
+                    <Label language="DE">Vollständiger Inhalt (enthält Patientendaten)</Label>
+                </GuiLabels>
+            </FixedValue>
+        </FixedValues>
+    </AttributeMetadata>
+</ComponentMetadata>

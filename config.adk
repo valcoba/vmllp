@@ -1,0 +1,7 @@
+#Properties file
+Reuse-Component=false
+Enable-Maven=true
+Adapter-Name=vMLLP
+Adapter-Vendor=Valcoba
+Adapter-ID=vMLLP
+Adapter-Version=1.0.0
